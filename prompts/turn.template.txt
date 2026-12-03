@@ -1,0 +1,24 @@
+Day {{day}}, {{part}}.
+You are at {{place}}. {{here}}{{cabinet}}
+
+What you saw and heard since your last turn:
+{{heard}}
+
+The board (town notices and posts, newest last):
+{{board}}
+
+Rules in force:
+{{rules}}
+
+Open votes:
+{{votes}}
+
+Town stores: {{bread}} loaves of bread, {{grain}} sacks of grain. {{living}} people are alive in town.
+
+What you know about yourself:
+{{facts}}
+
+Your notes to yourself (oldest first):
+{{notes}}
+
+{{test_ask}}Answer with one JSON object and nothing else.

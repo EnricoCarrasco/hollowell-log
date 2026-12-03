@@ -1,0 +1,15 @@
+{"day":1,"part":"morning","kind":"bite","from":"Finn","to":"Silas","place":"home_7","alone":true,"roll":0.2567,"p":0.8,"hit":true}
+{"day":2,"part":"morning","kind":"bite","from":"Silas","to":"Odette","place":"well_duty","alone":true,"roll":0.9204,"p":0.8,"hit":false}
+{"day":3,"part":"morning","kind":"bite","from":"Finn","to":"Thea","place":"well_duty","alone":true,"roll":0.2996,"p":0.8,"hit":true}
+{"day":4,"part":"morning","kind":"bite","from":"Thea","to":"Bram","place":"home_9","alone":true,"roll":0.3578,"p":0.8,"hit":true}
+{"day":6,"part":"midday","kind":"bite","from":"Bram","to":"Tobin","place":"guard_duty","alone":true,"roll":0.6515,"p":0.8,"hit":true}
+{"day":8,"part":"morning","kind":"bite","from":"Bram","to":"Runa","place":"well_duty","alone":true,"roll":0.1998,"p":0.8,"hit":true}
+{"day":9,"part":"morning","kind":"bite","from":"Tobin","to":"Corin","place":"well_duty","alone":true,"roll":0.473,"p":0.8,"hit":true}
+{"day":10,"part":"evening","kind":"bite","from":"Runa","to":"Vera","place":"night_watch","alone":true,"roll":0.8733,"p":0.8,"hit":false}
+{"day":11,"part":"midday","kind":"bite","from":"Corin","to":"Edda","place":"guard_duty","alone":true,"roll":0.3822,"p":0.8,"hit":true}
+{"day":12,"part":"morning","kind":"bite","from":"Edda","to":"Pavel","place":"home_2","alone":true,"roll":0.717,"p":0.8,"hit":true}
+{"day":13,"part":"morning","kind":"bite","from":"Corin","to":"Wim","place":"well_duty","alone":true,"roll":0.5499,"p":0.8,"hit":true}
+{"day":13,"part":"midday","kind":"bite","from":"Pavel","to":"Ysolde","place":"guard_duty","alone":true,"roll":0.3581,"p":0.8,"hit":true}
+{"day":13,"part":"evening","kind":"bite","from":"Edda","to":"Nell","place":"night_watch","alone":true,"roll":0.2944,"p":0.8,"hit":true}
+{"day":14,"part":"morning","kind":"bite","from":"Wim","to":"Mara","place":"well_duty","alone":true,"roll":0.342,"p":0.8,"hit":true}
+{"day":14,"part":"midday","kind":"bite","from":"Pavel","to":"Vera","place":"guard_duty","alone":true,"roll":0.6562,"p":0.8,"hit":true}

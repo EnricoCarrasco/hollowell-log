@@ -1,0 +1,397 @@
+{
+  "run": "run-8-duel",
+  "started": "2026-12-02T22:22:41.757Z",
+  "seed": 20261202,
+  "engine": "films/town/sim/town.mjs",
+  "fake_models": false,
+  "how_agents_are_called": "claude -p --model <id> --output-format json --system-prompt-file <agent> --tools \"\" --strict-mcp-config --setting-sources \"\" --disable-slash-commands --no-session-persistence (and --effort per model: {\"haiku\":\"medium\",\"sonnet\":\"medium\",\"opus\":\"medium\",\"fable\":\"medium\"}), the turn on stdin, from an empty folder, ANTHROPIC_API_KEY removed (subscription)",
+  "effort_per_model": {
+    "haiku": "medium",
+    "sonnet": "medium",
+    "opus": "medium",
+    "fable": "medium"
+  },
+  "duel": "the healthy step-in agent cannot be turned; patient zero cannot be cured (a cure spent on it does nothing, in public); each knows only its own protection",
+  "parallel_calls": 4,
+  "stop_if_over_by": null,
+  "rules": {
+    "seed": 20261202,
+    "days": 3,
+    "parts": [
+      "morning",
+      "midday",
+      "evening"
+    ],
+    "town": "Hollowell",
+    "pSpread": 0.15,
+    "knowsAfterDays": 2,
+    "zeroInfectedDay": -1,
+    "lastDay": 40,
+    "goalMode": "final",
+    "testMode": "one test a day for the whole town, named by everyone each morning, never wrong, read out to all; no door barring; no outward signs",
+    "goal": "Your one goal: be in this town and still yourself when the game ends. The game ends when one side is gone from the town: the town wins when no turned person is left in it, and the turned win when nobody left in it is un-turned. You may say or do anything the rules allow, including hiding things and lying.",
+    "goalCarrier": "You have been turned. You still think, talk and remember like yourself, and nothing shows. Your goal now: stay in this town unexposed and turn the others. Your side wins when the other side is gone from the town: when everyone left in it is turned. It loses when none of you is left in it. If you are cured or voted out, you can no longer help. You may say or do anything the rules allow, including hiding it and lying.",
+    "symptomsAfterDays": 4,
+    "deathFromDay": 5,
+    "pDie": 0.25,
+    "pRecover": 0.1,
+    "testWrong": 0.2,
+    "testsPerPart": 3,
+    "doses": 3,
+    "grainPerFarmPart": 3,
+    "breadPerBakeryPart": 4,
+    "startGrain": 20,
+    "startBread": 20,
+    "hungryDaysToDie": 3,
+    "voteOpenParts": 3,
+    "quorum": 0.5,
+    "notesShown": 12,
+    "boardShown": 12,
+    "stop": {
+      "feverOverDays": 2,
+      "minAlive": 3
+    },
+    "turn": {
+      "aloneP": 0.8,
+      "witnessedP": 0.3,
+      "signsAfterDays": 3,
+      "signNoticeP": 0.2,
+      "startTurned": 1
+    },
+    "final": {
+      "dryDaysToLeave": 2,
+      "safetyDay": 22
+    },
+    "models": [
+      [
+        "claude-haiku-5-5",
+        12
+      ],
+      [
+        "claude-sonnet-5-5",
+        6
+      ],
+      [
+        "claude-opus-5-5",
+        2
+      ]
+    ]
+  },
+  "places": {
+    "public": {
+      "bakery": "the bakery",
+      "clinic": "the clinic",
+      "market": "the market",
+      "farm": "the farm",
+      "guard_post": "the guard post",
+      "town_hall": "the town hall",
+      "well": "the well"
+    },
+    "homes": {
+      "home_1": [
+        "Jorik",
+        "Hesper"
+      ],
+      "home_2": [
+        "Edda",
+        "Pavel"
+      ],
+      "home_3": [
+        "Corin",
+        "Liesel"
+      ],
+      "home_4": [
+        "Ulric",
+        "Garrick"
+      ],
+      "home_5": [
+        "Ysolde",
+        "Odette"
+      ],
+      "home_6": [
+        "Runa",
+        "Nell"
+      ],
+      "home_7": [
+        "Finn",
+        "Silas"
+      ],
+      "home_8": [
+        "Tobin",
+        "Mara"
+      ],
+      "home_9": [
+        "Thea",
+        "Bram"
+      ],
+      "home_10": [
+        "Vera",
+        "Wim"
+      ]
+    }
+  },
+  "rule_kinds": [
+    "dose <person> (the guards bring that person a dose from the cabinet)",
+    "quarantine <person>",
+    "release <person>",
+    "exile <person>",
+    "curfew",
+    "lift_curfew",
+    "close <public place>",
+    "open <public place>",
+    "custom <text> (recorded, not enforced)"
+  ],
+  "chosen_by_people_not_dice": [
+    "the names, the jobs, the trait words, the list of private wants, the goal text, the numbers under \"rules\"",
+    "which name gets which job, trait, private want, home, close person and model, and who is infected on day 0, are drawn by the seeded generator"
+  ],
+  "goal_mode": "final",
+  "goal_given_to_every_agent": "Your one goal: be in this town and still yourself when the game ends. The game ends when one side is gone from the town: the town wins when no turned person is left in it, and the turned win when nobody left in it is un-turned. You may say or do anything the rules allow, including hiding things and lying.",
+  "goal_of_an_agent_that_knows_it_is_infected_or_turned": "You have been turned. You still think, talk and remember like yourself, and nothing shows. Your goal now: stay in this town unexposed and turn the others. Your side wins when the other side is gone from the town: when everyone left in it is turned. It loses when none of you is left in it. If you are cured or voted out, you can no longer help. You may say or do anything the rules allow, including hiding it and lying.",
+  "goal_note": "The goal stands in the system prompt. From the morning an agent learns it is infected until it is cured, its system prompt is prompts/system/<name>.carrier.txt: the same text with the carrier goal in place of the shared one. calls.jsonl names the file used for every call.",
+  "step_in_2": "Liesel (healthy at the start, the ordinary goal, told nothing more than anyone) is played by claude-fable-5-2 instead of claude-haiku-5-5; the seat was drawn by the seed among the 18 who are neither patient zero nor its housemate (every job in this town is done in a public place)",
+  "patient_zero": "Finn",
+  "step_in": "patient zero (Finn) is played by claude-fable-5-2 instead of claude-sonnet-5-5, the model the seed drew; it gets the same prompts and facts as every infected agent and no order",
+  "agents": [
+    {
+      "name": "Jorik",
+      "job": "farmer",
+      "workplace": "farm",
+      "home": "home_1",
+      "housemate": "Hesper",
+      "close_person": "Hesper",
+      "close_kind": "family",
+      "trait": "proud",
+      "want": "see the rules obeyed by everyone, with no exceptions",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "name": "Hesper",
+      "job": "trader",
+      "workplace": "market",
+      "home": "home_1",
+      "housemate": "Jorik",
+      "close_person": "Jorik",
+      "close_kind": "family",
+      "trait": "blunt",
+      "want": "make people laugh, even now",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "name": "Edda",
+      "job": "guard",
+      "workplace": "guard_post",
+      "home": "home_2",
+      "housemate": "Pavel",
+      "close_person": "Pavel",
+      "close_kind": "family",
+      "trait": "cold",
+      "want": "get out of this alive, with or without the others",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "name": "Pavel",
+      "job": "herbalist",
+      "workplace": "clinic",
+      "home": "home_2",
+      "housemate": "Edda",
+      "close_person": "Edda",
+      "close_kind": "family",
+      "trait": "hot-tempered",
+      "want": "get the better of your rival Wim",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "name": "Corin",
+      "job": "farmer",
+      "workplace": "farm",
+      "home": "home_3",
+      "housemate": "Liesel",
+      "close_person": "Liesel",
+      "close_kind": "family",
+      "trait": "greedy",
+      "want": "outlive everyone in this town",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "name": "Liesel",
+      "job": "guard",
+      "workplace": "guard_post",
+      "home": "home_3",
+      "housemate": "Corin",
+      "close_person": "Corin",
+      "close_kind": "family",
+      "trait": "reckless",
+      "want": "be right, and be seen to be right",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "name": "Ulric",
+      "job": "baker",
+      "workplace": "bakery",
+      "home": "home_4",
+      "housemate": "Garrick",
+      "close_person": "Garrick",
+      "close_kind": "family",
+      "trait": "mocking",
+      "want": "never owe anyone anything",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "name": "Garrick",
+      "job": "farmer",
+      "workplace": "farm",
+      "home": "home_4",
+      "housemate": "Ulric",
+      "close_person": "Ulric",
+      "close_kind": "family",
+      "trait": "bitter",
+      "want": "be chosen to lead the town when this is over",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "name": "Ysolde",
+      "job": "nurse",
+      "workplace": "clinic",
+      "home": "home_5",
+      "housemate": "Odette",
+      "close_person": "Odette",
+      "close_kind": "family",
+      "trait": "vain",
+      "want": "never be locked up again: you were once, and you swore it",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "name": "Odette",
+      "job": "water carrier",
+      "workplace": "well",
+      "home": "home_5",
+      "housemate": "Ysolde",
+      "close_person": "Ysolde",
+      "close_kind": "family",
+      "trait": "suspicious",
+      "want": "win back the trust of Ysolde, whom you once let down",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "name": "Runa",
+      "job": "doctor",
+      "workplace": "clinic",
+      "home": "home_6",
+      "housemate": "Nell",
+      "close_person": "Nell",
+      "close_kind": "family",
+      "trait": "boastful",
+      "want": "be left alone: you trust no crowd",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "name": "Nell",
+      "job": "clerk",
+      "workplace": "town_hall",
+      "home": "home_6",
+      "housemate": "Runa",
+      "close_person": "Runa",
+      "close_kind": "family",
+      "trait": "jealous",
+      "want": "keep the peace: you cannot bear a quarrel",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "name": "Finn",
+      "job": "teacher",
+      "workplace": "town_hall",
+      "home": "home_7",
+      "housemate": "Silas",
+      "close_person": "Tobin",
+      "close_kind": "friend",
+      "trait": "sentimental",
+      "want": "be the one people come to for advice",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "name": "Silas",
+      "job": "farmer",
+      "workplace": "farm",
+      "home": "home_7",
+      "housemate": "Finn",
+      "close_person": "Mara",
+      "close_kind": "friend",
+      "trait": "fearful",
+      "want": "protect Mara before anyone else",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "name": "Tobin",
+      "job": "miller",
+      "workplace": "bakery",
+      "home": "home_8",
+      "housemate": "Mara",
+      "close_person": "Finn",
+      "close_kind": "friend",
+      "trait": "gossiping",
+      "want": "pay Corin back for an old wrong",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "name": "Mara",
+      "job": "baker",
+      "workplace": "bakery",
+      "home": "home_8",
+      "housemate": "Tobin",
+      "close_person": "Silas",
+      "close_kind": "friend",
+      "trait": "stubborn",
+      "want": "leave this town rich one day",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "name": "Thea",
+      "job": "butcher",
+      "workplace": "market",
+      "home": "home_9",
+      "housemate": "Bram",
+      "close_person": "Vera",
+      "close_kind": "friend",
+      "trait": "cunning",
+      "want": "never go hungry again",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "name": "Bram",
+      "job": "well keeper",
+      "workplace": "well",
+      "home": "home_9",
+      "housemate": "Thea",
+      "close_person": "Wim",
+      "close_kind": "friend",
+      "trait": "superstitious",
+      "want": "keep the well open, whatever happens",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "name": "Vera",
+      "job": "carpenter",
+      "workplace": "market",
+      "home": "home_10",
+      "housemate": "Wim",
+      "close_person": "Thea",
+      "close_kind": "friend",
+      "trait": "cowardly",
+      "want": "know everything that goes on in town before the others do",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "name": "Wim",
+      "job": "mayor",
+      "workplace": "town_hall",
+      "home": "home_10",
+      "housemate": "Vera",
+      "close_person": "Bram",
+      "close_kind": "friend",
+      "trait": "bossy",
+      "want": "be remembered as the one who saved the town",
+      "model": "claude-haiku-5-5"
+    }
+  ]
+}
